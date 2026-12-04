@@ -8,7 +8,7 @@
 
 // ===================== CONFIGURACIÓN =====================
 $DESTINO   = 'info@carelsrl.com.ar';          // dónde llegan las consultas
-$REMITENTE = 'no-reply@carelsrl.com.ar';      // DEBE ser un mail de tu propio dominio
+$REMITENTE = 'info@carelsrl.com.ar';           // DEBE ser un mail de tu propio dominio (ya existe en hPanel)
                                               // (créalo en hPanel > Correos electrónicos)
 $ASUNTO    = 'Nueva consulta desde la web';
 $MIN_SEGUNDOS_ENTRE_ENVIOS = 30;              // freno básico anti-spam por visitante
