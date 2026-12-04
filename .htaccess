@@ -1,0 +1,29 @@
+# Hostinger (Apache) — subir junto con el sitio a public_html
+RewriteEngine On
+
+# Forzar HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Forzar dominio sin www (carelsrl.com.ar)
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+# URLs viejas de WordPress -> catálogo / inicio
+RewriteRule ^(tienda|shop|producto|product|product-category|categoria-producto)(/.*)?$ /categorias.html [L,R=301]
+RewriteRule ^(contacto|contact)/?$ /contacto.html [L,R=301]
+RewriteRule ^(nosotros|quienes-somos|inicio|home)/?$ / [L,R=301]
+
+# No exponer archivos internos (datos crudos de WooCommerce y scripts)
+RedirectMatch 404 ^/(tools|\.git)(/|$)
+<FilesMatch "\.(csv|py|md)$">
+  Require all denied
+</FilesMatch>
+
+# Caché de estáticos
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType text/javascript "access plus 1 week"
+</IfModule>
