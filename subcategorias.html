@@ -52,12 +52,21 @@
             class="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-3 py-1.5 text-xs text-slate-700 placeholder-slate-400 focus:outline-none focus:border-slate-400 focus:bg-white transition-colors"
             id="header-search" placeholder="Buscar medidas, normas..." type="text">
         </div>
+        <button aria-controls="mobile-menu" aria-label="Abrir menú" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50" id="menu-toggle" type="button" onclick="var m=document.getElementById('mobile-menu');var o=m.classList.toggle('hidden');this.setAttribute('aria-expanded',String(!o));this.querySelector('span').textContent=o?'menu':'close'"><span class="material-symbols-outlined">menu</span></button>
         <a class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-white text-xs font-semibold hover:bg-slate-800 transition-colors shadow-sm"
           href="contacto.html#formulario-contacto">
           <span>Cotizar</span>
           <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
         </a>
       </div>
+    </div>
+  <div class="hidden md:hidden absolute left-0 right-0 top-full bg-white border-b border-border-subtle shadow-lg" id="mobile-menu">
+      <nav class="max-w-7xl mx-auto px-6 py-4 flex flex-col text-base font-medium text-slate-700">
+        <a class="py-3 border-b border-slate-100 hover:text-primary" href="/">Inicio</a>
+        <a class="py-3 border-b border-slate-100 hover:text-primary" href="/categorias.html">Catálogo</a>
+        <a class="py-3 border-b border-slate-100 hover:text-primary" href="/contacto.html">Contacto</a>
+        <input class="mt-4 w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm placeholder-slate-400" id="mobile-search" placeholder="Buscar medidas, normas..." type="text" onkeydown="if(event.key==='Enter'&amp;&amp;this.value.trim())location.href='/productos.html?q='+encodeURIComponent(this.value.trim())">
+      </nav>
     </div>
   </header>
 
