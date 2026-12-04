@@ -17,6 +17,8 @@
     c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const params = () => new URLSearchParams(location.search);
   const url = (page, o) => page + '?' + new URLSearchParams(o).toString();
+  const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const catUrl = c => '/catalogo/' + slug(c) + '/';
   const waLink = text => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
   const articulos = n => `${n} ${n === 1 ? 'artículo' : 'artículos'}`;
 
@@ -46,5 +48,5 @@
       if (e.key === 'Enter' && el.value.trim()) location.href = url('productos.html', { q: el.value.trim() });
     }));
 
-  window.Carel = { diamValue, ALL, WA, esc, params, url, waLink, articulos, group, categories };
+  window.Carel = { catUrl, slug, diamValue, ALL, WA, esc, params, url, waLink, articulos, group, categories };
 })();

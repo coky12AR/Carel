@@ -193,7 +193,7 @@
         <div class="p-6 flex-1 flex flex-col justify-between">
           <h3 class="text-lg font-semibold text-primary">${Carel.esc(c.name)}</h3>
           <a class="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-secondary transition-colors"
-            href="${c.hasSubs ? Carel.url("subcategorias.html", { cat: c.name }) : Carel.url("productos.html", { cat: c.name })}">
+            href="${Carel.catUrl(c.name)}">
             <span>Consultar catálogo de ${Carel.esc(c.name.toLowerCase())}</span>
             <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
           </a>
