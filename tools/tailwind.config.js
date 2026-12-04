@@ -2,7 +2,7 @@
 // Recompilar: ver tools/4-build-css.sh
 module.exports = {
   darkMode: 'class',
-  content: ['./*.html', './js/*.js'],
+  content: [require('path').join(__dirname, '../*.html'), require('path').join(__dirname, '../js/*.js')],
   theme: { extend: {
     colors: {
       'border-subtle': '#E5E7EB', primary: '#0B1528', 'primary-light': '#1E293B',
