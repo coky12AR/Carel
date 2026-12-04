@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Genera data/productos.js (liviano) a partir del export de WooCommerce.
 
-Uso:  python3 tools/build_data.py ruta/a/productos.json
+Uso:  python3 tools/2-build_data.py ruta/a/productos.json
 Cada vez que se actualice el catálogo, se vuelve a correr este script.
 """
 import json, re, sys, os
@@ -49,7 +49,7 @@ for x in items:
     if not x['s']: del x['s']
 
 with open(out, 'w', encoding='utf-8') as f:
-    f.write('// Generado por tools/build_data.py — no editar a mano\n')
+    f.write('// Generado por tools/2-build_data.py — no editar a mano\n')
     f.write('window.CAREL_IMGS = ' + json.dumps(imgs, ensure_ascii=False) + ';\n')
     f.write('window.CAREL_PRODUCTOS = ' + json.dumps(items, ensure_ascii=False, separators=(',', ':')) + ';\n')
 

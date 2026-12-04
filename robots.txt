@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /utils/
+Sitemap: https://carelsrl.com.ar/sitemap.xml
