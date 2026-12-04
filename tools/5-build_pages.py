@@ -107,14 +107,16 @@ def crumbs(items):
     return nav, sch
 
 def lista(items):
+    # Móvil: cada fila es una tarjeta (nombre arriba, datos abajo). Escritorio: tabla.
     filas = ''.join(
-        f'<tr class="border-t border-slate-100 hover:bg-slate-50"><td class="py-2 pr-4"><a class="text-primary font-medium hover:underline" href="{p["url"]}">{e(p["n"])}</a></td>'
-        f'<td class="py-2 pr-4 font-mono text-xs text-slate-500">{e(p.get("s", ""))}</td>'
-        f'<td class="py-2 pr-4 text-xs text-slate-600">{e(p.get("a", ""))}</td>'
-        f'<td class="py-2 text-xs text-slate-600">{e(p.get("g", ""))}</td></tr>' for p in items)
-    return ('<div class="overflow-x-auto"><table class="w-full text-sm text-left"><thead><tr class="text-xs uppercase tracking-wide text-slate-500">'
+        f'<tr class="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-3 border-t border-slate-100 sm:table-row sm:py-0 hover:bg-slate-50">'
+        f'<td class="w-full sm:w-auto sm:table-cell sm:py-2 sm:pr-4"><a class="text-primary font-medium hover:underline break-words" href="{p["url"]}">{e(p["n"])}</a></td>'
+        f'<td class="font-mono text-xs text-slate-500 sm:table-cell sm:py-2 sm:pr-4">{e(p.get("s", ""))}</td>'
+        f'<td class="text-xs text-slate-600 sm:table-cell sm:py-2 sm:pr-4">{e(p.get("a", ""))}</td>'
+        f'<td class="text-xs text-slate-600 sm:table-cell sm:py-2">{e(p.get("g", ""))}</td></tr>' for p in items)
+    return ('<table class="block sm:table w-full text-sm text-left"><thead class="hidden sm:table-header-group"><tr class="text-xs uppercase tracking-wide text-slate-500">'
             '<th class="pb-2 pr-4">Producto</th><th class="pb-2 pr-4">Código</th><th class="pb-2 pr-4">Acabado</th><th class="pb-2">Grado</th></tr></thead>'
-            f'<tbody>{filas}</tbody></table></div>')
+            f'<tbody class="block sm:table-row-group">{filas}</tbody></table>')
 
 def cta(texto):
     return (f'<a class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-slate-800 transition-colors" '
