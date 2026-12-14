@@ -206,7 +206,7 @@ with open(os.path.join(RAIZ, 'sitemap.xml'), 'w', encoding='utf-8') as f:
     f.write('</urlset>\n')
 
 lines = ['# Carel SRL', '',
- '> Distribuidora mayorista de bulonería, tornillos, tuercas, arandelas, varillas roscadas y fijaciones industriales en Argentina. 45 años abasteciendo a la industria nacional. Distribuidor oficial de Fischer y Línea PY.', '',
+ '> Distribuidora mayorista de bulonería, tornillos, tuercas, arandelas, varillas roscadas y fijaciones industriales en Argentina. 45 años abasteciendo a la industria nacional.', '',
  '- Dirección: Ombú 270, B1753AYF Villa Luzuriaga, Provincia de Buenos Aires, Argentina',
  f'- Teléfono: {TEL} · WhatsApp: +{WA} · Email: info@carelsrl.com.ar',
  '- Venta mayorista (bulto cerrado), envíos a todo el país', '', '## Catálogo']
